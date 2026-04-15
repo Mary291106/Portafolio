@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Punto de Venta - Snoopy Peluches</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo" aria-hidden="true"></div>
+        <div>
+            <h1>Snoopy POS</h1>
+            <div class="fine">Venta de Peluches Snoopy</div>
+        </div>
+        </div>
+            <div class="meta">
+                <div>Ticket: <span class="ticket" id="ticketId">—</span></div>
+                <div id="dateTime">—</div>
+            </div>
+        <div class="counter">
+            Carrito: <span id="cartCount">0</span> ítems
+        </div>
+    </header>
+
+    <main>
+        <!-- Catálogo -->
+        <section>
+        <div class="search">
+            <input id="searchInput" type="search" placeholder="Buscar peluches..." />
+            <button class="btn" id="clearSearch">Limpiar</button>
+        </div>
+        <div class="catalog" id="catalog">
+            <!-- Productos se generan aquí -->
+        </div>
+        </section>
+
+        <!-- Carrito -->
+        <aside class="cart">
+            <div class="cart-header">
+                <div style="font-weight:600;">Carrito</div>
+                <button class="btn warning" id="clearCart">Vaciar</button>
+            </div>
+            <div class="cart-list" id="cartList"></div>
+
+            <div class="summary">
+                <div class="row"><span class="label">Subtotal</span><span id="subtotal">$0.00</span></div>
+                <div class="row"><span class="label">IVA (16%)</span><span id="tax">$0.00</span></div>
+                <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+            </div>
+
+            <div class="pay">
+                <div class="field">
+                    <label for="payMethod">Método de pago</label>
+                    <select id="payMethod">
+                        <option value="efectivo">Efectivo</option>
+                        <option value="tarjeta">Tarjeta</option>
+                    </select>
+                </div>
+                <div class="field" id="cashField">
+                    <label for="cashReceived">Efectivo recibido</label>
+                    <input id="cashReceived" type="number" min="0" step="0.01" placeholder="0.00" />
+                    <div class="fine">Cambio: <span id="change">$0.00</span></div>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button class="btn success" id="checkout">Cobrar</button>
+            </div>
+        </aside>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
